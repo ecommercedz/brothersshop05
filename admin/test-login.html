@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Login - Brothers Shop</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; direction: rtl; }
+        .test-box { background: #f0f0f0; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .success { color: green; }
+        .error { color: red; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>اختبار تسجيل الدخول - Brothers Shop</h1>
+
+    <div class="test-box">
+        <h3>بيانات الاختبار:</h3>
+        <p>المستخدم: <strong>admin</strong></p>
+        <p>كلمة المرور: <strong>admin123</strong></p>
+    </div>
+
+    <div class="test-box">
+        <h3>اختبار يدوي:</h3>
+        <input type="text" id="testUser" placeholder="اسم المستخدم" value="admin"><br><br>
+        <input type="password" id="testPass" placeholder="كلمة المرور" value="admin123"><br><br>
+        <button onclick="testLogin()">اختبار الدخول</button>
+        <div id="testResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h3>نتائج الاختبار التلقائي:</h3>
+        <div id="autoTest"></div>
+    </div>
+
+    <script>
+        // Copy of the login functions from data.js
+        const adminCredentials = {
+            username: "admin",
+            password: "admin123"
+        };
+
+        function loginAdmin(username, password) {
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                sessionStorage.setItem('brothers_shop_admin', 'true');
+                return true;
+            }
+            return false;
+        }
+
+        function isAdminLoggedIn() {
+            return sessionStorage.getItem('brothers_shop_admin') === 'true';
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem('brothers_shop_admin');
+        }
+
+        // Auto test
+        function runAutoTests() {
+            const results = document.getElementById('autoTest');
+            let html = '';
+
+            // Test 1: Correct credentials
+            logoutAdmin();
+            const test1 = loginAdmin('admin', 'admin123');
+            html += '<p class="' + (test1 ? 'success' : 'error') + '">✓ اختبار 1 (بيانات صحيحة): ' + (test1 ? 'نجح' : 'فشل') + '</p>';
+
+            // Test 2: Check session
+            const test2 = isAdminLoggedIn();
+            html += '<p class="' + (test2 ? 'success' : 'error') + '">✓ اختبار 2 (الجلسة محفوظة): ' + (test2 ? 'نعم' : 'لا') + '</p>';
+
+            // Test 3: Wrong password
+            logoutAdmin();
+            const test3 = loginAdmin('admin', 'wrong');
+            html += '<p class="' + (!test3 ? 'success' : 'error') + '">✓ اختبار 3 (بيانات خاطئة): ' + (!test3 ? 'تم الرفض' : 'تم القبول - خطأ!') + '</p>';
+
+            // Test 4: Wrong username
+            const test4 = loginAdmin('wrong', 'admin123');
+            html += '<p class="' + (!test4 ? 'success' : 'error') + '">✓ اختبار 4 (اسم خاطئ): ' + (!test4 ? 'تم الرفض' : 'تم القبول - خطأ!') + '</p>';
+
+            results.innerHTML = html;
+        }
+
+        function testLogin() {
+            const user = document.getElementById('testUser').value;
+            const pass = document.getElementById('testPass').value;
+            const result = loginAdmin(user, pass);
+            document.getElementById('testResult').innerHTML = 
+                '<p class="' + (result ? 'success' : 'error') + '">' + 
+                (result ? '✅ تم تسجيل الدخول بنجاح!' : '❌ بيانات الدخول غير صحيحة!') + 
+                '</p>';
+        }
+
+        // Run auto tests on load
+        runAutoTests();
+    </script>
+</body>
+</html>

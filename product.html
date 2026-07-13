@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج - Brothers Shop</title>
+    <meta name="description" content="تفاصيل المنتج والطلب - Brothers Shop الجزائر">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/213550000000" class="whatsapp-btn" target="_blank" aria-label="تواصل عبر واتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="assets/logo.png" alt="Brothers Shop Logo" loading="lazy">
+                <span>Brothers Shop</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="index.html#products">المنتجات</a>
+                <a href="index.html#features">المميزات</a>
+                <a href="index.html#contact">تواصل معنا</a>
+            </nav>
+            <div class="header-actions">
+                <a href="admin/login.html" class="btn-admin"><i class="fas fa-lock"></i> لوحة التحكم</a>
+                <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="القائمة">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#products">المنتجات</a>
+        <a href="index.html#features">المميزات</a>
+        <a href="index.html#contact">تواصل معنا</a>
+        <a href="admin/login.html">لوحة التحكم</a>
+    </div>
+
+    <!-- Product Details -->
+    <section class="product-details">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <i class="fas fa-chevron-left"></i>
+                <span id="breadcrumbProduct">تفاصيل المنتج</span>
+            </div>
+
+            <div class="product-layout">
+                <!-- Product Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img id="mainImage" src="" alt="صورة المنتج الرئيسية">
+                        <div class="image-nav">
+                            <button onclick="prevImage()" aria-label="الصورة السابقة"><i class="fas fa-chevron-right"></i></button>
+                            <button onclick="nextImage()" aria-label="الصورة التالية"><i class="fas fa-chevron-left"></i></button>
+                        </div>
+                    </div>
+                    <div class="thumbnail-list" id="thumbnailList">
+                        <!-- Thumbnails loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h1 id="productName">اسم المنتج</h1>
+                    <div class="product-rating">
+                        <div class="stars" id="productStars"></div>
+                        <span class="reviews-count">(128 تقييم)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price" id="productPrice">0 دج</span>
+                        <span class="old-price" id="oldPrice">0 دج</span>
+                        <span class="discount-badge" id="discountBadge">-0%</span>
+                    </div>
+                    <div class="product-short-desc" id="productShortDesc">
+                        وصف مختصر للمنتج
+                    </div>
+
+                    <div class="product-features" id="productFeatures">
+                        <h3><i class="fas fa-check-circle"></i> مميزات المنتج</h3>
+                        <ul>
+                            <!-- Features loaded dynamically -->
+                        </ul>
+                    </div>
+
+                    <div class="product-actions">
+                        <a href="#orderForm" class="btn-primary btn-large">
+                            <i class="fas fa-shopping-cart"></i> أطلب الآن
+                        </a>
+                        <a href="https://wa.me/213550000000" class="btn-whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp"></i> استفسار عبر واتساب
+                        </a>
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-truck"></i>
+                            <span>توصيل سريع</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-undo"></i>
+                            <span>إسترجاع خلال 7 أيام</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-shield-halved"></i>
+                            <span>منتج أصلي 100%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section class="order-section" id="orderForm">
+        <div class="container">
+            <div class="order-card">
+                <div class="order-header">
+                    <h2><i class="fas fa-file-signature"></i> نموذج الطلب</h2>
+                    <p>املأ البيانات التالية لإتمام طلبك</p>
+                </div>
+
+                <form id="orderFormElement" class="order-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName"><i class="fas fa-user"></i> الاسم <span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" placeholder="أدخل اسمك" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName"><i class="fas fa-user"></i> اللقب <span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" placeholder="أدخل لقبك" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> رقم الهاتف <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="مثال: 0550 00 00 00" required pattern="[0-9]{10}" maxlength="10">
+                        <small>يجب أن يتكون من 10 أرقام</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="wilaya"><i class="fas fa-map-marker-alt"></i> الولاية <span class="required">*</span></label>
+                            <select id="wilaya" name="wilaya" required>
+                                <option value="">اختر الولاية</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="commune"><i class="fas fa-city"></i> البلدية <span class="required">*</span></label>
+                            <input type="text" id="commune" name="commune" required>
+                                <option value=""></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address"><i class="fas fa-home"></i> العنوان التفصيلي</label>
+                        <textarea id="address" name="address" rows="2" placeholder="أدخل العنوان التفصيلي (اختياري)"></textarea>
+                    </div>
+
+                    <div class="form-row price-row">
+                        <div class="form-group">
+                            <label for="productPriceInput"><i class="fas fa-tag"></i> سعر المنتج</label>
+                            <input type="text" id="productPriceInput" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="deliveryPrice"><i class="fas fa-truck"></i> سعر التوصيل</label>
+                            <input type="text" id="deliveryPrice" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="totalPrice"><i class="fas fa-calculator"></i> السعر الإجمالي</label>
+                            <input type="text" id="totalPrice" class="total-highlight" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group product-summary">
+                        <label><i class="fas fa-box"></i> المنتج المطلوب</label>
+                        <div class="selected-product" id="selectedProduct">
+                            <img id="selectedProductImg" src="" alt="">
+                            <div>
+                                <h4 id="selectedProductName">اسم المنتج</h4>
+                                <p id="selectedProductPrice">0 دج</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-check-circle"></i> تأكيد الطلب
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>تم تسجيل طلبك بنجاح!</h2>
+            <p>سنتواصل معك قريباً لتأكيد الطلب وترتيب التوصيل</p>
+            <p class="order-id">رقم الطلب: <span id="orderIdDisplay">#0000</span></p>
+            <div class="modal-actions">
+                <a href="index.html" class="btn-primary">العودة للرئيسية</a>
+                <a href="https://wa.me/213550000000" class="btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> متابعة عبر واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="assets/logo.png" alt="Brothers Shop" loading="lazy">
+                    <p>Brothers Shop - وجهتك الأولى للتسوق الإلكتروني في الجزائر</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">الرئيسية</a>
+                    <a href="index.html#products">المنتجات</a>
+                    <a href="index.html#features">المميزات</a>
+                    <a href="index.html#contact">تواصل معنا</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © Brothers Shop 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK (module - loads asynchronously) -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <!-- Data layer -->
+    <script src="js/data.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>

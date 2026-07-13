@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brothers Shop - متجر إلكتروني في الجزائر</title>
+    <meta name="description" content="Brothers Shop - أفضل متجر إلكتروني في الجزائر، منتجات عالية الجودة بأسعار مميزة مع توصيل سريع">
+    <meta name="keywords" content="Brothers Shop, متجر إلكتروني, الجزائر, تسوق أونلاين, منتجات, توصيل">
+    <meta name="author" content="Brothers Shop">
+    <meta property="og:title" content="Brothers Shop - متجر إلكتروني في الجزائر">
+    <meta property="og:description" content="أفضل المنتجات بأسعار مميزة مع توصيل سريع في الجزائر">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_DZ">
+    <link rel="canonical" href="https://brothers-shop.dz">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/213550000000" class="whatsapp-btn" target="_blank" aria-label="تواصل عبر واتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="assets/logo.png" alt="Brothers Shop Logo" loading="lazy">
+                <span>Brothers Shop</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="active">الرئيسية</a>
+                <a href="#products">المنتجات</a>
+                <a href="#features">المميزات</a>
+                <a href="#contact">تواصل معنا</a>
+            </nav>
+            <div class="header-actions">
+                <a href="admin/login.html" class="btn-admin"><i class="fas fa-lock"></i> لوحة التحكم</a>
+                <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="القائمة">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="#features">المميزات</a>
+        <a href="#contact">تواصل معنا</a>
+        <a href="admin/login.html">لوحة التحكم</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Brothers Shop</h1>
+                <p class="hero-subtitle">جودة • ثقة • أناقة</p>
+                <p class="hero-desc">اكتشف أفضل المنتجات بأسعار مميزة مع توصيل سريع في جميع ولايات الجزائر</p>
+                <a href="#products" class="btn-primary">تسوق الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">لماذا Brothers Shop؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-truck-fast"></i>
+                    <h3>توصيل سريع</h3>
+                    <p>نوصل طلباتك في أسرع وقت ممكن لجميع الولايات</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-halved"></i>
+                    <h3>جودة مضمونة</h3>
+                    <p>جميع منتجاتنا مضمونة 100% مع حق الإسترجاع</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>دعم ممتاز</h3>
+                    <p>فريق متخصص لخدمتك على مدار الساعة</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tag"></i>
+                    <h3>أسعار تنافسية</h3>
+                    <p>أفضل الأسعار مع عروض حصرية دائمة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">منتجاتنا المميزة</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products loaded dynamically from Firebase -->
+                <div style="text-align: center; padding: 40px; color: #6c757d; grid-column: 1/-1;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 15px;"></i>
+                    <p>جاري تحميل المنتجات...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>واتساب</h4>
+                            <p>+213 550 00 00 00</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>هاتف</h4>
+                            <p>+213 550 00 00 00</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>contact@brothers-shop.dz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="assets/logo.png" alt="Brothers Shop" loading="lazy">
+                    <p>Brothers Shop - وجهتك الأولى للتسوق الإلكتروني في الجزائر</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">الرئيسية</a>
+                    <a href="#products">المنتجات</a>
+                    <a href="#features">المميزات</a>
+                    <a href="#contact">تواصل معنا</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © Brothers Shop 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK (module - loads asynchronously) -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <!-- Data layer -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
